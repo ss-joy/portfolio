@@ -2,6 +2,7 @@ import { TimerIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Element } from "react-scroll";
 import airly from "@/../public/icons/airly.jpg";
+import dviz from "@/../public/icons/dviz.png";
 import ExperienceCalender from "./ExperienceCalender";
 import CardWithAnimatedBorder from "../common/CardWithAnimatedBorder";
 import SectionHeader from "../common/SectionHeader";
@@ -28,7 +29,20 @@ const Experience = () => {
             <strong>Prisma</strong>.
           </p>
 
-          <ExperienceCalender years={2} />
+          <ExperienceCalender years={3} />
+
+          <CardWithAnimatedBorder
+            imageLink={dviz}
+            companyOrInstitutionLink="https://dviz.tech/"
+            description={
+              <>
+                Working as a full-time remote software engineer, focused on <strong>back-end web development</strong>{" "}
+                and message queues with <strong>RabbitMQ</strong>.
+              </>
+            }
+            institutionOrCompanyName="Dviz Technologies"
+            positionOrCourse="Software Engineer (2026 - Present)"
+          />
 
           <CardWithAnimatedBorder
             imageLink={airly}
@@ -46,7 +60,7 @@ const Experience = () => {
               </>
             }
             institutionOrCompanyName="Airly Studio"
-            positionOrCourse="Full Stack Softwate Engineer (2024 - Present)"
+            positionOrCourse="Full Stack Software Engineer (2024 - 2025)"
           />
         </section>
       </Element>

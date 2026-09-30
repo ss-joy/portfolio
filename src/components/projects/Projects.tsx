@@ -63,6 +63,8 @@ export type Project = {
   projectName: string;
   isLive: boolean;
   liveLink?: string;
+  // Set to false when the live site refuses to load inside an iframe.
+  isEmbeddable?: boolean;
   colorScheme: string;
   skillsUsed: SkillName[];
   projectPrimayImage: StaticImport;
@@ -162,8 +164,9 @@ const projects: Project[] = [
     ),
   },
   {
-    isLive: false,
-    projectName: "Boxy Client Dashboard",
+    isLive: true,
+    projectName: "Boxy",
+    liveLink: "https://boxy-roan.vercel.app/",
     colorScheme: "text-cyan-800",
     skillsUsed: [
       "React.js",
@@ -174,7 +177,7 @@ const projects: Project[] = [
       "Yup",
     ],
     projectPrimayImage: boxyClient,
-    carouselImages: [boxyC1, boxyC2, boxyC3],
+    carouselImages: [boxyC1, boxyC2, boxyC3, boxyFighter, boxyF1, boxyF2, boxyF3],
     githubRepoLink: "",
     isGithubPrivate: true,
     projectDescription: (
@@ -183,12 +186,14 @@ const projects: Project[] = [
         <p>
           Boxy is a platform built for professional fighters where they can
           connect to others and extend their careers. It was developed for the
-          professional boxers!
+          professional boxers, and is made up of a client-facing dashboard and
+          a dedicated fighter dashboard, both of which now live together in one
+          unified codebase.
         </p>
         <ProjectDescriptionHeader>Contribution</ProjectDescriptionHeader>
         <ul>
           <PointedListItem>
-            Developed the full boxy Client Dashboard.
+            Developed the full Boxy Client Dashboard.
           </PointedListItem>
           <PointedListItem>
             Converted figma design with complex color gradients and layers into
@@ -203,34 +208,13 @@ const projects: Project[] = [
           <PointedListItem>
             Built complex multi step forms for authenticating users.
           </PointedListItem>
-        </ul>
-      </>
-    ),
-  },
-  {
-    isLive: false,
-    projectName: "Boxy Fighter Dashboard",
-    colorScheme: "text-cyan-800",
-    skillsUsed: ["React.js", "Next.js", "Tailwind CSS", "Formik", "Yup"],
-    projectPrimayImage: boxyFighter,
-    carouselImages: [boxyF1, boxyF2, boxyF3],
-    githubRepoLink: "",
-    isGithubPrivate: true,
-    projectDescription: (
-      <>
-        <ProjectDescriptionHeader>Intro</ProjectDescriptionHeader>
-        <p>
-          This was a seperate part of the Boxy project which involved developing
-          the Fighter Dashboard!
-        </p>
-        <ProjectDescriptionHeader>Contribution</ProjectDescriptionHeader>
-        <ul>
           <PointedListItem>
-            Contributed to making existing code responsive.
+            Contributed to the Fighter Dashboard, making existing code
+            responsive.
           </PointedListItem>
           <PointedListItem>
-            Contributed to pre-existing complex react components, made changes
-            to them while ensuring backwards-compatibility!
+            Worked with pre-existing complex react components, making changes
+            to them while ensuring backwards-compatibility.
           </PointedListItem>
           <PointedListItem>
             Collaborated closely with teammates and made sure the workflow was
@@ -241,8 +225,9 @@ const projects: Project[] = [
     ),
   },
   {
-    isLive: false,
+    isLive: true,
     projectName: "Dispense Go",
+    liveLink: "https://airly-dispense-go.vercel.app/",
     colorScheme: "text-green-800",
     skillsUsed: [
       "TypeScript",

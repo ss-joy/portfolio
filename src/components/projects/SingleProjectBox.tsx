@@ -36,6 +36,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import LiveSitePreview from "./LiveSitePreview";
 
 type SingleProjectBoxProps = {
   project: Project;
@@ -76,10 +78,28 @@ const SingleProjectBox = ({
     projectDescription,
     githubRepoLink,
     isGithubPrivate,
+    isEmbeddable = true,
   },
 }: SingleProjectBoxProps) => {
   const containerRef = useRef(null);
   const [showModal, setShowModal] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<string>("screenshots");
+  // Keep the iframe mounted after first visit so switching tabs doesn't reload the site.
+  const [hasOpenedLiveTab, setHasOpenedLiveTab] = useState<boolean>(false);
+  const showLiveTab = isLive && isEmbeddable && !!liveLink;
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    if (tab === "live") setHasOpenedLiveTab(true);
+  };
+
+  const handleModalOpenChange = (open: boolean) => {
+    setShowModal(open);
+    if (!open) {
+      setActiveTab("screenshots");
+      setHasOpenedLiveTab(false);
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -135,7 +155,7 @@ const SingleProjectBox = ({
         </motion.div>
       </>
       <>
-        <Dialog open={showModal} onOpenChange={setShowModal}>
+        <Dialog open={showModal} onOpenChange={handleModalOpenChange}>
           <CustomDialogContent className="max-w-none w-[90%] backdrop-blur-12 mt-4 bg-sky-100/90">
             <DialogHeader>
               <DialogTitle
@@ -147,27 +167,63 @@ const SingleProjectBox = ({
                 {projectName}
               </DialogTitle>
             </DialogHeader>
-            <Carousel className="w-full max-w-[1000px] mx-auto">
-              <CarouselContent className="">
-                {carouselImages.map((ci) => {
-                  return (
-                    <CarouselItem className="" key={v4()}>
-                      <div className="p-4 bg-white  rounded-xl">
-                        <Image
-                          src={ci}
-                          alt="slide image"
-                          width={1920}
-                          height={1080}
-                          className=""
-                        />
-                      </div>
-                    </CarouselItem>
-                  );
-                })}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
+            <Tabs
+              value={activeTab}
+              onValueChange={handleTabChange}
+              className="w-full max-w-[1000px] mx-auto"
+            >
+              {showLiveTab ? (
+                <TabsList className="bg-white text-sky-600">
+                  <TabsTrigger
+                    value="screenshots"
+                    className="data-[state=active]:bg-sky-600 data-[state=active]:text-white"
+                  >
+                    Screenshots
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="live"
+                    className="data-[state=active]:bg-sky-600 data-[state=active]:text-white"
+                  >
+                    Live Site
+                  </TabsTrigger>
+                </TabsList>
+              ) : null}
+              <TabsContent value="screenshots">
+                <Carousel className="w-full">
+                  <CarouselContent className="">
+                    {carouselImages.map((ci) => {
+                      return (
+                        <CarouselItem className="" key={v4()}>
+                          <div className="p-4 bg-white  rounded-xl">
+                            <Image
+                              src={ci}
+                              alt="slide image"
+                              width={1920}
+                              height={1080}
+                              className=""
+                            />
+                          </div>
+                        </CarouselItem>
+                      );
+                    })}
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
+              </TabsContent>
+              {showLiveTab ? (
+                <TabsContent
+                  value="live"
+                  forceMount={hasOpenedLiveTab ? true : undefined}
+                  className="data-[state=inactive]:hidden"
+                >
+                  <LiveSitePreview
+                    url={liveLink as string}
+                    projectName={projectName}
+                  />
+                </TabsContent>
+              ) : null}
+            </Tabs>
 
             <section className="p-2  bg-white w-full max-w-[1000px] mx-auto rounded-lg">
               <ul className="flex justify-center items-center flex-wrap gap-6">

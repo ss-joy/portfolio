@@ -1,8 +1,8 @@
 import React from "react";
 import Pills from "./Pills";
 import { Element } from "react-scroll";
-import { DraftingCompass, LaptopIcon } from "lucide-react";
-import SectionHeader from "../common/SectionHeader";
+import { LaptopIcon } from "lucide-react";
+import { MorphingText } from "@/components/ui/morphing-text";
 import { Skill } from "@/types";
 import SkillType from "./SkillType";
 import SectionComeIntoViewWithAnimation from "../common/SectionComeIntoViewWithAnimation";
@@ -169,14 +169,23 @@ export const otherSkills: Skill[] = [
   },
 ];
 
+// Module constant so MorphingText doesn't restart its loop on every render.
+const titleWords = ["Skills", "Programming Languages", "Frameworks", "Libraries", "Tools", "Packages"];
+
 const Skills = () => {
   return (
     <SectionComeIntoViewWithAnimation>
       <Element name="Skills">
         <div className="w-full min-h-fit pt-12 relative">
-          <SectionHeader headingText="Skills">
-            <DraftingCompass className="text-sky-600 absolute size-16 -top-16 lg:-top-20 right-2 lg:-left-16 -rotate-45 border-2 border-sky-600 rounded-full p-2 animate-pulse" />
-          </SectionHeader>
+          {/* The morphing title is decorative; the real heading stays in the document for screen readers and SEO. */}
+          <h2 className="sr-only">Skills</h2>
+          <div aria-hidden className="mt-16 mb-10">
+            {/* Sized from the viewport so "Programming Languages" stays on one line; em height leaves room for descenders. */}
+            <MorphingText
+              texts={titleWords}
+              className="max-w-none h-[1.25em] md:h-[1.25em] text-[clamp(1.75rem,7vw,4.5rem)] lg:text-[clamp(1.75rem,7vw,4.5rem)] whitespace-nowrap font-[inherit] text-sky-700"
+            />
+          </div>
           <SkillType
             skills={frontendSkills}
             icon={<LaptopIcon className="size-[36px] stroke-sky-600" />}

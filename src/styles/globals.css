@@ -3,11 +3,6 @@
 @tailwind utilities;
 
 @layer components {
-  .gradient-border-background {
-    /* background: conic-gradient(white 0deg, #0284c7 0deg, transparent 80deg); */
-    background: conic-gradient(transparent 0deg, #0284c7 0deg, white 80deg);
-  }
-
   .footer-gradient {
     background-image: radial-gradient(
       45.25% 45.25% at 50.04% 101.88%,

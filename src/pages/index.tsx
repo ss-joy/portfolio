@@ -9,6 +9,7 @@ import { SideNavBar } from "@/components/navigations/SideNavBar";
 import Projects from "@/components/projects/Projects";
 import ScrollToTop from "@/components/ScrollToTop";
 import Skills from "@/components/skills/Skills";
+import WhoAmI from "@/components/WhoAmI";
 import { Roboto } from "next/font/google";
 
 const roboto = Roboto({
@@ -23,6 +24,7 @@ export default function Home() {
         <SideNavBar />
         <NavBar />
         <Intro />
+        <WhoAmI />
         <Experience />
         <Skills />
         <Projects />

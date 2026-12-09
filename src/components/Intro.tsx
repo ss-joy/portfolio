@@ -8,26 +8,8 @@ import MyName from "./intro/MyName";
 const Intro = () => {
   return (
     <>
-      <div className="flex flex-col-reverse items-center md:flex-row gap-8 justify-between leading-normal text-center md:text-start py-22 md:pt-40">
-        <motion.section className="text-slate-800 dark:text-slate-100 text-4xl md:text-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 2.5 }}
-            viewport={{
-              once: true,
-            }}
-            className="mt-6 text-3xl md:text-4xl leading-relaxed"
-          >
-            <span className="relative inline-block text-slate-500">
-              Full-Stack
-            </span>
-            <span className="font-bold bg-gradient-to-r from-sky-700/80 to-app-blue-main  bg-clip-text text-transparent">
-              &nbsp;Software Engineer&nbsp;
-            </span>
-          </motion.div>
-        </motion.section>
-      </div>
+      {/* Keeps the space the role line used to take above the name. */}
+      <div className="pt-20 md:pt-60" />
       <MyName />
       <motion.section
         className="py-10"

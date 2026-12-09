@@ -3,6 +3,7 @@ import { NavItem } from "@/types";
 import {
   BookCheck,
   Building2Icon,
+  CircleUserRound,
   Contact,
   PenIcon,
   ProjectorIcon,
@@ -13,6 +14,10 @@ import { Link } from "react-scroll";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 
 export const navItems: NavItem[] = [
+  {
+    title: "Who Am I",
+    icon: <CircleUserRound className="h-4" />,
+  },
   {
     title: "Experience",
     icon: <Building2Icon className="h-4" />,
@@ -70,7 +75,7 @@ const NavBar = () => {
           spy={true}
           onClick={() => setActiveLink(navItem.title)}
           onMouseOver={() => setHoveredLink(navItem.title)}
-          className={`flex items-center justify-between font-bold relative ${
+          className={`flex items-center justify-between font-bold whitespace-nowrap relative ${
             activeLink === navItem.title || hoveredLink === navItem.title
               ? "text-sky-600"
               : "text-white"
